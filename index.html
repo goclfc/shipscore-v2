@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShipScore v2 — Complete Project Description</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --card-border: #1e1e2e;
+    --text: #e2e2e8;
+    --text-dim: #8888a0;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00b894;
+    --red: #ff6b6b;
+    --orange: #fdcb6e;
+    --blue: #74b9ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, #1a1a2e 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,92,231,0.15);
+    color: var(--accent-light);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(108,92,231,0.3);
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 20px;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .score-hero {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .score-hero-item {
+    text-align: center;
+  }
+  .score-hero-num {
+    font-size: 56px;
+    font-weight: 800;
+  }
+  .score-hero-label {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Section */
+  .section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .section-num {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .card p, .card li {
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* Score bars */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .score-label {
+    width: 160px;
+    font-size: 14px;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .score-bar-bg {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s;
+  }
+  .score-val {
+    width: 45px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .fill-green { background: linear-gradient(90deg, #00b894, #55efc4); }
+  .fill-yellow { background: linear-gradient(90deg, #fdcb6e, #ffeaa7); }
+  .fill-orange { background: linear-gradient(90deg, #e17055, #fdcb6e); }
+  .fill-red { background: linear-gradient(90deg, #d63031, #ff7675); }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(108,92,231,0.1);
+    color: var(--accent-light);
+    font-weight: 600;
+    border-bottom: 1px solid var(--card-border);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text-dim);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag-red { background: rgba(255,107,107,0.15); color: var(--red); }
+  .tag-orange { background: rgba(253,203,110,0.15); color: var(--orange); }
+  .tag-green { background: rgba(0,184,148,0.15); color: var(--green); }
+  .tag-blue { background: rgba(116,185,255,0.15); color: var(--blue); }
+
+  /* Risk box */
+  .risk-box {
+    border-left: 3px solid;
+    padding: 16px 20px;
+    margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+    background: var(--card);
+  }
+  .risk-kill { border-color: var(--red); }
+  .risk-warn { border-color: var(--orange); }
+  .risk-good { border-color: var(--green); }
+  .risk-box h4 { font-size: 15px; margin-bottom: 6px; }
+  .risk-box p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+  /* Flow chart */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 24px 0;
+  }
+  .flow-step {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    position: relative;
+  }
+  .flow-arrow {
+    text-align: center;
+    color: var(--accent);
+    font-size: 20px;
+    padding: 6px 0;
+  }
+  .flow-step h4 {
+    font-size: 14px;
+    color: var(--accent-light);
+    margin-bottom: 4px;
+  }
+  .flow-step p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  /* Action items */
+  .action-item {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .action-num {
+    width: 36px;
+    height: 36px;
+    background: rgba(108,92,231,0.2);
+    color: var(--accent-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .action-body h4 { font-size: 15px; margin-bottom: 4px; }
+  .action-body p { font-size: 13px; color: var(--text-dim); margin: 0; }
+  .action-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  /* Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .score-hero { gap: 24px; }
+    .score-hero-num { font-size: 40px; }
+  }
+
+  /* Mono */
+  .mono {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    background: rgba(108,92,231,0.1);
+    padding: 20px 24px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin: 16px 0;
+    border: 1px solid var(--card-border);
+  }
+
+  /* Callout */
+  .callout {
+    background: rgba(108,92,231,0.08);
+    border: 1px solid rgba(108,92,231,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .callout p { font-size: 15px; color: var(--text); margin: 0; }
+
+  /* TOC */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+  .toc h3 { margin-bottom: 16px; font-size: 16px; }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+  }
+  .toc-item:last-child { border: none; }
+  .toc-num { color: var(--accent); font-weight: 700; margin-right: 12px; }
+  .toc-label { color: var(--text-dim); }
+
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+
+  .highlight {
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 40px 0;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="hero-badge">COMPLETE PROJECT DESCRIPTION</div>
+  <h1>ShipScore v2</h1>
+  <p>Paste your startup idea. Get a 51-signal diagnostic with distribution score, fundability rating, CAC estimates, kill risks, and an action plan — in 60 seconds.</p>
+  <div class="score-hero">
+    <div class="score-hero-item">
+      <div class="score-hero-num" style="color: var(--accent-light)">64</div>
+      <div class="score-hero-label">Distribution Score</div>
+    </div>
+    <div class="score-hero-item">
+      <div class="score-hero-num" style="color: var(--orange)">57</div>
+      <div class="score-hero-label">Fundability Score</div>
+    </div>
+    <div class="score-hero-item">
+      <div class="score-hero-num" style="color: var(--green)">$0.30</div>
+      <div class="score-hero-label">Cost per Report</div>
+    </div>
+    <div class="score-hero-item">
+      <div class="score-hero-num" style="color: var(--blue)">51</div>
+      <div class="score-hero-label">Scored Signals</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <div class="toc-item"><span><span class="toc-num">01</span> The Problem</span><span class="toc-label">Why this exists</span></div>
+    <div class="toc-item"><span><span class="toc-num">02</span> How It Works</span><span class="toc-label">User flow + what they see</span></div>
+    <div class="toc-item"><span><span class="toc-num">03</span> Scoring Framework</span><span class="toc-label">42 distribution + 9 fundability signals</span></div>
+    <div class="toc-item"><span><span class="toc-num">04</span> The Full Report</span><span class="toc-label">6 sections every user gets</span></div>
+    <div class="toc-item"><span><span class="toc-num">05</span> Technical Architecture</span><span class="toc-label">8-stage pipeline under the hood</span></div>
+    <div class="toc-item"><span><span class="toc-num">06</span> Tech Stack</span><span class="toc-label">What to build with</span></div>
+    <div class="toc-item"><span><span class="toc-num">07</span> Monetization</span><span class="toc-label">Dual model: freemium + sponsored recs</span></div>
+    <div class="toc-item"><span><span class="toc-num">08</span> Revenue Projections</span><span class="toc-label">Month 3 → 6 → 12</span></div>
+    <div class="toc-item"><span><span class="toc-num">09</span> Distribution Strategy</span><span class="toc-label">How ShipScore ships itself</span></div>
+    <div class="toc-item"><span><span class="toc-num">10</span> CAC & Growth Projections</span><span class="toc-label">Cost to acquire, timeline to scale</span></div>
+    <div class="toc-item"><span><span class="toc-num">11</span> Competitor Landscape</span><span class="toc-label">Direct, indirect, and existential threats</span></div>
+    <div class="toc-item"><span><span class="toc-num">12</span> Risks & Mitigations</span><span class="toc-label">Kill risks, concerns, and strengths</span></div>
+    <div class="toc-item"><span><span class="toc-num">13</span> Action Plan</span><span class="toc-label">Top 5 moves to make first</span></div>
+    <div class="toc-item"><span><span class="toc-num">14</span> Self-Validation Score</span><span class="toc-label">ShipScore scored by ShipScore</span></div>
+    <div class="toc-item"><span><span class="toc-num">15</span> The Honest Bottom Line</span><span class="toc-label">Best and worst outcomes</span></div>
+  </div>
+
+  <!-- ===================== 01: THE PROBLEM ===================== -->
+  <div class="section" id="s1">
+    <div class="section-num">01 — THE PROBLEM</div>
+    <h2>Distribution is the #1 startup killer, and nobody scores it</h2>
+    <p class="section-sub">42% of startups fail from insufficient demand. Most of that isn't because the idea is bad — it's because founders can't reach their audience affordably.</p>
+
+    <div class="card">
+      <p>Existing startup idea validators (ValidatorAI, IdeaBuddy, IdeaProof) all answer the same question: <strong>"Is this a good idea?"</strong> They score market size, competition, and viability.</p>
+      <p style="margin-top: 12px;">But they all miss the question that actually kills startups: <span class="highlight">Can you actually get this product to users?</span></p>
+      <p style="margin-top: 12px;">GTMfund (backed by TechCrunch coverage) calls distribution "the final moat in the AI era." When every idea can be built in a weekend with AI, the only differentiator is who can distribute better.</p>
+    </div>
+
+    <div class="callout">
+      <p><strong>ShipScore is the first tool built entirely around distribution difficulty.</strong> Not "is this a good idea?" but "can you actually ship this and get paying users?" — plus how fundable it is, what it'll cost to acquire users, and exactly what to fix.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 02: HOW IT WORKS ===================== -->
+  <div class="section" id="s2">
+    <div class="section-num">02 — HOW IT WORKS</div>
+    <h2>Paste your idea. Get a full diagnostic.</h2>
+    <p class="section-sub">A founder fills in a simple form (or just writes a paragraph — AI extracts the rest).</p>
+
+    <div class="card">
+      <h3>User Input</h3>
+      <table>
+        <tr><th>Field</th><th>Required?</th><th>Example</th></tr>
+        <tr><td><strong>Idea description</strong></td><td>Yes</td><td>"Browser extension that enhances AI prompts — Grammarly for ChatGPT"</td></tr>
+        <tr><td><strong>Target audience</strong></td><td>Yes</td><td>"Developers and AI power users"</td></tr>
+        <tr><td><strong>Revenue model</strong></td><td>Yes</td><td>"Freemium — free basic, $9/mo premium"</td></tr>
+        <tr><td><strong>Distribution channels</strong></td><td>Optional</td><td>"Chrome Web Store, Twitter/X"</td></tr>
+        <tr><td><strong>Competitors</strong></td><td>Optional</td><td>"Prompt Genius, AI Prompt Enhancer"</td></tr>
+        <tr><td><strong>Stage</strong></td><td>Optional</td><td>"Idea / MVP / Launched / Has users"</td></tr>
+      </table>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><h4>STAGE 1</h4><p>User pastes idea description → AI extracts product type, audience, pricing, permissions needed</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step"><h4>STAGE 2</h4><p>Automated competitor discovery → finds similar products, pricing, user counts, distribution channels</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step"><h4>STAGE 3</h4><p>Distribution scoring → 42 signals across 7 weighted categories → ShipScore 0-100</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step"><h4>STAGE 4</h4><p>Fundability scoring → 9 signals based on VC criteria (a16z, Sequoia, YC frameworks)</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step"><h4>STAGE 5</h4><p>CAC estimation → channel-by-channel costs, growth timeline, burn rate projection</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step"><h4>STAGE 6-8</h4><p>Pain point extraction → action plan generation → shareable report assembly</p></div>
+    </div>
+
+    <p style="color: var(--text-dim); font-size: 14px; text-align: center;">Total processing time: 30-60 seconds. Cost per report: ~$0.20-0.50</p>
+  </div>
+
+  <!-- ===================== 03: SCORING FRAMEWORK ===================== -->
+  <div class="section" id="s3">
+    <div class="section-num">03 — SCORING FRAMEWORK</div>
+    <h2>51 signals. Research-backed weights.</h2>
+    <p class="section-sub">Weights derived from CB Insights failure data, retention research, and CAC benchmarks.</p>
+
+    <div class="card">
+      <h3>Distribution Score — 7 Categories, 42 Signals</h3>
+      <div style="margin-top: 16px;">
+        <div class="score-row">
+          <span class="score-label">Trust & Permissions</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-red" style="width:20%"></div></div>
+          <span class="score-val" style="color:var(--red)">20%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Retention & Habit</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-red" style="width:20%"></div></div>
+          <span class="score-val" style="color:var(--red)">20%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Market & Money</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-orange" style="width:18%"></div></div>
+          <span class="score-val" style="color:var(--orange)">18%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Time to Value</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-yellow" style="width:15%"></div></div>
+          <span class="score-val" style="color:var(--orange)">15%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Channels</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-yellow" style="width:12%"></div></div>
+          <span class="score-val" style="color:var(--text-dim)">12%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Virality & Growth</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-green" style="width:10%"></div></div>
+          <span class="score-val" style="color:var(--text-dim)">10%</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">Explainability</span>
+          <div class="score-bar-bg"><div class="score-bar-fill fill-green" style="width:5%"></div></div>
+          <span class="score-val" style="color:var(--text-dim)">5%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>All 42 Distribution Signals</h3>
+      <table>
+        <tr><th>Category</th><th>Signals</th><th>Weight</th><th>Why This Weight</th></tr>
+        <tr><td><strong>Trust & Permissions</strong></td><td>Data sensitivity, Permission depth, Account requirement, Security review risk, Reversibility, Privacy perception</td><td>20%</td><td>The gatekeeper. If blocked, nothing starts.</td></tr>
+        <tr><td><strong>Retention & Habit</strong></td><td>Usage frequency, Trigger strength, Progress tracking, Notification worthiness, Switching cost over time</td><td>20%</td><td>42% of startups fail from no retention. 5% increase → 25-95% profit boost.</td></tr>
+        <tr><td><strong>Market & Money</strong></td><td>Willingness to pay, Pricing clarity, Revenue/user, Market size, Competitor pricing, Ad potential, Expansion revenue, Cost/user</td><td>18%</td><td>29% of startups run out of cash. Unit economics = survival.</td></tr>
+        <tr><td><strong>Time to Value</strong></td><td>Install/setup time, First value moment, Learning curve, Configuration required, Solo usability</td><td>15%</td><td>Activation predicts retention 2x. If users don't activate, they never retain.</td></tr>
+        <tr><td><strong>Channels</strong></td><td>Marketplace availability, Community fit, SEO keyword volume, Content marketing potential, Partnership leverage, Paid ads feasibility</td><td>12%</td><td>Important but tactical. You can always find new channels.</td></tr>
+        <tr><td><strong>Virality & Growth</strong></td><td>Shareable output, Social proof moment, Network effects, Built-in referral trigger, Embeddability, Word-of-mouth simplicity</td><td>10%</td><td>Nice accelerator but not essential. Most products grow through retention + WoM.</td></tr>
+        <tr><td><strong>Explainability</strong></td><td>One-sentence clarity, Analogy availability, Demo-ability, Category recognition, Problem relatability</td><td>5%</td><td>Notion was impossible to explain for years. Still grew. Lowest impact on survival.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Fundability Score — 9 Signals</h3>
+      <p style="margin-bottom: 12px;">Based on real VC evaluation criteria from a16z, Sequoia, and Y Combinator frameworks.</p>
+      <table>
+        <tr><th>#</th><th>Signal</th><th>Weight</th><th>What It Measures</th></tr>
+        <tr><td>F.1</td><td>Market size (TAM)</td><td>18%</td><td>Is this a $1B+ market? VCs need large TAM.</td></tr>
+        <tr><td>F.2</td><td>Timing & trends</td><td>12%</td><td>Riding a wave (AI, climate) or fighting against one?</td></tr>
+        <tr><td>F.3</td><td>Revenue model clarity</td><td>15%</td><td>Can you explain unit economics clearly?</td></tr>
+        <tr><td>F.4</td><td>Competitive moat</td><td>12%</td><td>What stops a funded competitor copying this in 3 months?</td></tr>
+        <tr><td>F.5</td><td>Category heat</td><td>10%</td><td>Are VCs actively investing in this space right now?</td></tr>
+        <tr><td>F.6</td><td>Traction potential</td><td>10%</td><td>Can you show early signals before raising?</td></tr>
+        <tr><td>F.7</td><td>Team-market fit</td><td>8%</td><td>Does the founder's background match the problem?</td></tr>
+        <tr><td>F.8</td><td>Scalability</td><td>8%</td><td>Software economics (near-zero marginal cost)?</td></tr>
+        <tr><td>F.9</td><td>Exit potential</td><td>7%</td><td>Who acquires this? Clear IPO or M&A path?</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Bonus: 5 Founder-Specific Signals</h3>
+      <p style="margin-bottom: 8px; color: var(--text-dim);">Shown as flags, not factored into the main score.</p>
+      <table>
+        <tr><th>Signal</th><th>What It Measures</th></tr>
+        <tr><td>MVP build time</td><td>Can a solo dev ship an MVP in ≤ 2 weeks?</td></tr>
+        <tr><td>Technical risk</td><td>Does the core feature depend on unproven tech?</td></tr>
+        <tr><td>Regulatory risk</td><td>Legal/compliance issues? (health data, financial advice, children's privacy)</td></tr>
+        <tr><td>Platform dependency</td><td>Dependent on one platform's rules? (App Store, API access)</td></tr>
+        <tr><td>Defensibility</td><td>Can someone copy this in a weekend, or is there a moat?</td></tr>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Score ranges:</strong> 80-100 = Ship it, distribution will be easy. 60-79 = Viable with smart GTM. 40-59 = Hard, expect slow growth. 0-39 = Rethink before building.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 04: THE FULL REPORT ===================== -->
+  <div class="section" id="s4">
+    <div class="section-num">04 — THE FULL REPORT</div>
+    <h2>What every user gets back</h2>
+    <p class="section-sub">6 sections that give founders the complete picture.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. ShipScore</h3>
+        <p>42-signal distribution difficulty score with category breakdowns, pain points under each category, and specific improvement recommendations.</p>
+      </div>
+      <div class="card">
+        <h3>2. Fundability</h3>
+        <p>9-signal investor readiness score. Answers "would an angel fund this?" with specific weaknesses and the path to fundability 70+. Includes baseline funding odds (2% for angels, 1-2% for YC).</p>
+      </div>
+      <div class="card">
+        <h3>3. CAC Estimate</h3>
+        <p>Channel-by-channel user acquisition cost with real benchmark data. Growth timeline (months to 1K, 10K, 100K users). Monthly burn rate projection. Cheapest path to 10K users.</p>
+      </div>
+      <div class="card">
+        <h3>4. Kill Risks</h3>
+        <p>Brutally honest executive summary. Kill risks (scores below 35), serious concerns (35-50), strengths (above 70). No fluff. This is what makes ShipScore worth paying for.</p>
+      </div>
+      <div class="card">
+        <h3>5. Action Plan</h3>
+        <p>Top 5 things to do right now, ranked by impact ÷ effort. Each action shows projected score improvement. "If you do all 5, your score goes from 60 → 72."</p>
+      </div>
+      <div class="card">
+        <h3>6. Competitors</h3>
+        <p>Auto-discovered direct competitors with user counts, pricing, and distribution channels. Indirect threats. Gap analysis — what you can do that they don't.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 05: ARCHITECTURE ===================== -->
+  <div class="section" id="s5">
+    <div class="section-num">05 — TECHNICAL ARCHITECTURE</div>
+    <h2>8-stage AI pipeline</h2>
+    <p class="section-sub">From raw text input to a complete diagnostic report in 30-60 seconds.</p>
+
+    <div class="card">
+      <table>
+        <tr><th>Stage</th><th>What Happens</th><th>Tech</th></tr>
+        <tr><td><strong>1. Input Parsing</strong></td><td>Extract product type, target market, business model, channels, stage. Fill gaps with LLM inference.</td><td>Claude / GPT-4o API</td></tr>
+        <tr><td><strong>2. Competitor Discovery</strong></td><td>Search web for similar products. Find App Store / Chrome Store competitors. Extract user counts, pricing, reviews.</td><td>SerpAPI or Tavily + store scrapers</td></tr>
+        <tr><td><strong>3. Distribution Scoring</strong></td><td>Score each of 42 signals 0-100 using calibrated prompts with few-shot examples. Apply research-backed weights.</td><td>LLM with calibrated rubrics</td></tr>
+        <tr><td><strong>4. Fundability Scoring</strong></td><td>Score 9 VC-criteria signals. Market size estimation, category heat check, moat analysis.</td><td>LLM + Crunchbase (optional)</td></tr>
+        <tr><td><strong>5. CAC Estimation</strong></td><td>Match channels to benchmark CAC data. Adjust for competition level. Project growth curve and burn rate.</td><td>Google Ads API + benchmark DB</td></tr>
+        <tr><td><strong>6. Pain Points</strong></td><td>Scores below 40 = kill risks. 40-60 = concerns. 70+ = strengths. Cross-reference strength/weakness pairs.</td><td>Rule engine + LLM</td></tr>
+        <tr><td><strong>7. Action Plan</strong></td><td>Rank fixes by impact ÷ effort. Estimate score improvement per fix. Add channel-specific GTM tactics.</td><td>LLM + action template DB</td></tr>
+        <tr><td><strong>8. Report Assembly</strong></td><td>Combine 6 sections. Generate visual score cards. Create shareable URL with dynamic OG images.</td><td>Next.js + Vercel OG</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== 06: TECH STACK ===================== -->
+  <div class="section" id="s6">
+    <div class="section-num">06 — TECH STACK</div>
+    <h2>Build lean, ship fast</h2>
+    <p class="section-sub">Everything a solo developer needs. MVP in 2-4 weeks.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Frontend</h3>
+        <p><strong>Next.js + Tailwind CSS</strong></p>
+        <p>Server-side rendering for SEO. Dynamic OG images for social sharing (Vercel OG). Responsive report pages.</p>
+      </div>
+      <div class="card">
+        <h3>AI / LLM</h3>
+        <p><strong>Claude or GPT-4o API</strong></p>
+        <p>Prompt chain architecture. Calibrated scoring prompts with few-shot examples. Structured JSON output.</p>
+      </div>
+      <div class="card">
+        <h3>Search & Data</h3>
+        <p><strong>SerpAPI or Tavily</strong></p>
+        <p>Competitor discovery. Market data. Google Ads API for CPC benchmarks. Store scrapers for user counts.</p>
+      </div>
+      <div class="card">
+        <h3>Infrastructure</h3>
+        <p><strong>Vercel + Supabase</strong></p>
+        <p>Hosting on Vercel. Postgres via Supabase for user accounts, scored ideas, report history. Auth with Supabase Auth.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3>Cost at Early Stage</h3>
+      <table>
+        <tr><th>Item</th><th>Cost/month</th></tr>
+        <tr><td>Vercel (hosting)</td><td>$0-20</td></tr>
+        <tr><td>Supabase (database)</td><td>$0-25</td></tr>
+        <tr><td>LLM API (at 5K reports/mo)</td><td>~$1,000-2,000</td></tr>
+        <tr><td>SerpAPI / Tavily</td><td>~$50-200</td></tr>
+        <tr><td>Domain + misc</td><td>~$20</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>~$1,100-2,300/mo</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== 07: MONETIZATION ===================== -->
+  <div class="section" id="s7">
+    <div class="section-num">07 — MONETIZATION</div>
+    <h2>Dual revenue model</h2>
+    <p class="section-sub">Freemium subscriptions + contextual sponsored recommendations.</p>
+
+    <div class="card">
+      <h3>Revenue Stream 1: Freemium Subscriptions</h3>
+      <table>
+        <tr><th></th><th>Free Tier</th><th>Premium ($19/report or $29/mo)</th></tr>
+        <tr><td>ShipScore (7 categories)</td><td>✅ Basic score only</td><td>✅ Full 42-signal breakdown</td></tr>
+        <tr><td>Top 3 pain points</td><td>✅</td><td>✅ Full pain point analysis</td></tr>
+        <tr><td>Fundability score</td><td>❌</td><td>✅ 9 signals + investor recommendations</td></tr>
+        <tr><td>CAC estimates</td><td>❌</td><td>✅ Per-channel + growth timeline</td></tr>
+        <tr><td>Action plan</td><td>❌</td><td>✅ Top 5 with score projections</td></tr>
+        <tr><td>Competitor landscape</td><td>❌</td><td>✅ Auto-discovered + gap analysis</td></tr>
+        <tr><td>Re-scoring & history</td><td>❌</td><td>✅ Track progress over time</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Revenue Stream 2: Contextual Sponsored Recommendations</h3>
+      <p>ShipScore already recommends tools and actions in the GTM playbook section. Some recommendation slots are sponsored — clearly labeled, genuinely useful, and high-converting because they appear at the exact moment a founder is deciding what tools to use.</p>
+      <p style="margin-top: 12px;">This is the <strong>Wirecutter model</strong> (contextual product recommendations that led to a $30M acquisition) — not AdSense (random banners nobody clicks).</p>
+    </div>
+
+    <div class="card">
+      <h3>Potential Sponsor Partners</h3>
+      <table>
+        <tr><th>Partner</th><th>Category</th><th>Est. CPC</th></tr>
+        <tr><td>Vercel</td><td>Hosting & deployment</td><td>$3–5</td></tr>
+        <tr><td>Supabase</td><td>Backend & database</td><td>$3–4</td></tr>
+        <tr><td>Loops / Resend</td><td>Email for SaaS</td><td>$2–4</td></tr>
+        <tr><td>Railway</td><td>App deployment</td><td>$3–5</td></tr>
+        <tr><td>PostHog</td><td>Product analytics</td><td>$3–4</td></tr>
+        <tr><td>Lemon Squeezy</td><td>Payments for indie</td><td>$2–3</td></tr>
+        <tr><td>Stripe</td><td>Payments</td><td>Affiliate: $5–15/signup</td></tr>
+        <tr><td>Notion</td><td>Docs & planning</td><td>Affiliate: 50% first year</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== 08: REVENUE ===================== -->
+  <div class="section" id="s8">
+    <div class="section-num">08 — REVENUE PROJECTIONS</div>
+    <h2>Path to profitability</h2>
+    <p class="section-sub">Conservative estimates based on 7% free-to-paid conversion and $24 average revenue.</p>
+
+    <div class="card">
+      <h3>Subscription Revenue (Primary)</h3>
+      <table>
+        <tr><th>Free Users</th><th>Paid @ 7%</th><th>Revenue/mo</th><th>API Cost</th><th>Net</th></tr>
+        <tr><td>5,000</td><td>350</td><td>$8,400</td><td>$1,650</td><td style="color: var(--green)"><strong>$6,750</strong></td></tr>
+        <tr><td>20,000</td><td>1,400</td><td>$33,600</td><td>$6,420</td><td style="color: var(--green)"><strong>$27,180</strong></td></tr>
+        <tr><td>50,000</td><td>3,500</td><td>$84,000</td><td>$16,050</td><td style="color: var(--green)"><strong>$67,950</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Sponsored Recommendations Revenue (Secondary)</h3>
+      <p style="margin-bottom: 12px;">Assumes 2.5 sponsored recs per report, 10% CTR, $3 avg CPC.</p>
+      <table>
+        <tr><th>Reports/mo</th><th>Sponsor Clicks</th><th>Sponsor Revenue</th><th>Affiliate Revenue</th><th>Total</th></tr>
+        <tr><td>5,000</td><td>1,250</td><td>$3,750</td><td>$500</td><td style="color: var(--green)"><strong>$4,250</strong></td></tr>
+        <tr><td>20,000</td><td>5,000</td><td>$15,000</td><td>$2,000</td><td style="color: var(--green)"><strong>$17,000</strong></td></tr>
+        <tr><td>50,000</td><td>12,500</td><td>$37,500</td><td>$5,000</td><td style="color: var(--green)"><strong>$42,500</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Combined revenue at 20K free users:</strong> ~$33K (subs) + ~$17K (sponsors) = <strong>$50K/mo</strong> with ~80% net margin. This is achievable in 6-12 months with strong execution.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 09: DISTRIBUTION ===================== -->
+  <div class="section" id="s9">
+    <div class="section-num">09 — DISTRIBUTION STRATEGY</div>
+    <h2>How ShipScore ships itself</h2>
+    <p class="section-sub">The product practices what it preaches.</p>
+
+    <div class="card">
+      <h3>Channel Plan</h3>
+      <table>
+        <tr><th>Channel</th><th>Tactic</th><th>Expected Impact</th><th>Cost</th></tr>
+        <tr><td><strong>Product Hunt</strong></td><td>Launch with "distribution is the real moat" narrative</td><td>500-3K signups</td><td>$0</td></tr>
+        <tr><td><strong>Indie Hackers</strong></td><td>Post the tool + detailed building story</td><td>200-500 signups</td><td>$0</td></tr>
+        <tr><td><strong>Twitter/X</strong></td><td>Score famous startups, share score cards, "we scored X" threads</td><td>Ongoing organic</td><td>$0 (time)</td></tr>
+        <tr><td><strong>Hacker News</strong></td><td>Data-driven articles: "We scored 500 startups — here's the pattern"</td><td>5K-50K visitors per hit</td><td>$0</td></tr>
+        <tr><td><strong>SEO / Content</strong></td><td>"How to validate a startup idea," "startup distribution score"</td><td>Long-term organic (3-6 months)</td><td>$500-2K total</td></tr>
+        <tr><td><strong>LinkedIn</strong></td><td>Score cards + founder insights for the startup audience</td><td>Ongoing organic</td><td>$0 (time)</td></tr>
+        <tr><td><strong>Accelerator partnerships</strong></td><td>Offer bulk screening tool for applicants</td><td>Recurring cohort users</td><td>$0 (time)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Built-in Virality Mechanics</h3>
+      <ul>
+        <li><strong>Shareable score cards</strong> — Every report generates a visual score card designed for screenshots and social media posts</li>
+        <li><strong>Embeddable badges</strong> — "ShipScore: 78/100" badges for landing pages, pitch decks, GitHub READMEs</li>
+        <li><strong>"Compare your idea"</strong> — Natural referral: "I scored 73, what do you get?"</li>
+        <li><strong>Dynamic OG images</strong> — When sharing report URLs on social, preview shows the score card automatically</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 10: CAC & GROWTH ===================== -->
+  <div class="section" id="s10">
+    <div class="section-num">10 — CAC & GROWTH PROJECTIONS</div>
+    <h2>What it costs to grow</h2>
+    <p class="section-sub">ShipScore's own user acquisition cost estimates and growth timeline.</p>
+
+    <div class="card">
+      <h3>CAC by Channel</h3>
+      <table>
+        <tr><th>Channel</th><th>Est. CAC</th><th>Notes</th></tr>
+        <tr><td>Product Hunt launch</td><td>~$0</td><td>One-shot. 500-3K signups from a strong launch.</td></tr>
+        <tr><td>Indie Hackers / Reddit</td><td>~$0</td><td>Time investment, not dollar investment.</td></tr>
+        <tr><td>Twitter/X organic</td><td>~$0</td><td>Score cards + threads. 10+ hrs/week effort.</td></tr>
+        <tr><td>SEO / Content</td><td>$50-150</td><td>Long-term payoff. 3-6 months to see traffic.</td></tr>
+        <tr><td>Google Ads</td><td>$100-300</td><td>$5-15/click at 5% conversion. Marginal ROI.</td></tr>
+        <tr><td>Accelerator partnerships</td><td>~$0</td><td>Recurring cohort-based users. Takes months to establish.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Growth Timeline</h3>
+      <table>
+        <tr><th>Phase</th><th>Timeline</th><th>Users</th><th>Blended CAC</th><th>Monthly Spend</th></tr>
+        <tr><td>Launch</td><td>Month 1-2</td><td>1,000-3,000</td><td>~$0-2</td><td>$0-500</td></tr>
+        <tr><td>Organic growth</td><td>Month 3-6</td><td>3,000-10,000</td><td>$5-15</td><td>$500-2,000</td></tr>
+        <tr><td>Growth ceiling</td><td>Month 7-12</td><td>10,000-25,000</td><td>$15-40</td><td>$2,000-8,000</td></tr>
+        <tr><td>Scale</td><td>Month 12-24</td><td>25,000-100,000</td><td>$30-80</td><td>$8,000-25,000</td></tr>
+      </table>
+    </div>
+
+    <div class="risk-box risk-warn">
+      <h4>Growth Ceiling Warning</h4>
+      <p>Consumer tools hit organic growth limits around 10K-25K users. After this, you need either: (a) paid acquisition at $15-40/user, (b) viral content hits (unpredictable), or (c) partnership distribution (accelerators, platforms). CAC has risen 40-60% across all channels since 2023.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 11: COMPETITORS ===================== -->
+  <div class="section" id="s11">
+    <div class="section-num">11 — COMPETITOR LANDSCAPE</div>
+    <h2>Who else is doing this</h2>
+    <p class="section-sub">Direct competitors, indirect threats, and existential risks.</p>
+
+    <div class="card">
+      <h3>Direct Competitors</h3>
+      <table>
+        <tr><th>Competitor</th><th>What It Does</th><th>Users</th><th>Pricing</th><th>ShipScore's Advantage</th></tr>
+        <tr><td><strong>Validator AI</strong></td><td>AI-powered startup idea validation</td><td>50K+ ideas</td><td>Free + $19 premium</td><td>51-signal depth + fundability + CAC — Validator AI is a simpler one-page score</td></tr>
+        <tr><td><strong>IdeaBuddy</strong></td><td>Business plan builder with scoring</td><td>10K+ users</td><td>$15-35/mo</td><td>Faster, focused on distribution. IdeaBuddy is broader and slower.</td></tr>
+        <tr><td><strong>IdeasAI</strong></td><td>AI-generated ideas + voting</td><td>100K+ visitors</td><td>Free (ads)</td><td>Different angle — generates ideas, doesn't score user-submitted ones.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Indirect & Existential Threats</h3>
+      <div class="risk-box risk-kill">
+        <h4>ChatGPT / Claude direct usage — HIGH RISK</h4>
+        <p>Any founder can paste their idea into ChatGPT and ask "score my startup idea." Free and instant. ShipScore must be clearly BETTER than a raw LLM conversation — through calibrated scoring, benchmark data, and shareable output.</p>
+      </div>
+      <div class="risk-box risk-warn">
+        <h4>Y Combinator free resources — MEDIUM RISK</h4>
+        <p>YC publishes startup advice and evaluation frameworks for free. Founders can self-evaluate. But it requires effort — ShipScore automates it.</p>
+      </div>
+      <div class="risk-box risk-warn">
+        <h4>Lean Canvas / Business Model Canvas — MEDIUM RISK</h4>
+        <p>Different approach (framework vs. scoring) but solves the same underlying need: "Is my idea good?"</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Defensible position:</strong> Beat "just ask ChatGPT" through (1) calibrated, consistent, comparable scores backed by research, (2) proprietary dataset after 10K+ scored ideas, (3) 6-section report format far richer than a chat, (4) shareable score cards that work as social objects.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 12: RISKS ===================== -->
+  <div class="section" id="s12">
+    <div class="section-num">12 — RISKS & MITIGATIONS</div>
+    <h2>What could kill this, what's strong</h2>
+
+    <div class="risk-box risk-kill">
+      <h4>KILL RISK: Retention is weak (33/100)</h4>
+      <p>"Validate startup idea" happens 2-5 times per founder, not daily. Even with re-scoring, this is a monthly product at best. Business must rely on constant new user acquisition to replace churn. Mitigation: Idea Tracker dashboard, re-scoring after milestones, multiple ideas per user.</p>
+    </div>
+
+    <div class="risk-box risk-kill">
+      <h4>KILL RISK: No moat (Fundability moat: 30/100)</h4>
+      <p>The framework is a markdown file. Any dev with an LLM API key can rebuild it in a weekend. Mitigation: Build moat through brand authority (12+ months), proprietary dataset of 10K+ scored ideas, accelerator partnerships, and the "State of Startup Distribution" annual report.</p>
+    </div>
+
+    <div class="risk-box risk-kill">
+      <h4>KILL RISK: Low LTV ($57-145 per user)</h4>
+      <p>3-5 reports per user lifetime. This limits CAC to $15-40, making paid acquisition marginal. Can't outspend competitors. Mitigation: Accelerator/institutional deals with higher LTV. Sponsored rec revenue supplements subscription revenue.</p>
+    </div>
+
+    <div class="risk-box risk-warn">
+      <h4>CONCERN: Growth ceiling at 10-25K users</h4>
+      <p>Organic channels (PH, HN, Reddit, Twitter) exhaust around 10K users. Paid acquisition is expensive relative to LTV. Mitigation: Content marketing as SEO engine, viral score card sharing, accelerator partnerships.</p>
+    </div>
+
+    <div class="risk-box risk-warn">
+      <h4>CONCERN: Zero switching cost</h4>
+      <p>Nothing prevents a user from switching to a competitor tomorrow. No data lock-in, no integrations, no team workflows. Mitigation: Build score history, progress tracking, and the badge ecosystem that ties founders to the platform.</p>
+    </div>
+
+    <div class="risk-box risk-good">
+      <h4>STRENGTH: Zero trust barrier (Trust: 87/100)</h4>
+      <p>Nobody needs to give you access to anything. Paste text, get results. Lowest possible trust threshold. Everyone who hears about it CAN try it.</p>
+    </div>
+
+    <div class="risk-box risk-good">
+      <h4>STRENGTH: Instant time to value (TTV: 91/100)</h4>
+      <p>30 seconds from landing page to first report. No install, no signup for free tier, no configuration. If someone clicks the link, they WILL experience the product.</p>
+    </div>
+
+    <div class="risk-box risk-good">
+      <h4>STRENGTH: Capital-efficient (97% gross margin)</h4>
+      <p>$0.20-0.50 cost per report. No infrastructure, no human labor. Pure software economics. Can run profitably with a very small user base.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 13: ACTION PLAN ===================== -->
+  <div class="section" id="s13">
+    <div class="section-num">13 — ACTION PLAN</div>
+    <h2>Top 5 moves to make first</h2>
+    <p class="section-sub">Ranked by impact ÷ effort.</p>
+
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div class="action-body">
+        <h4>Build "Idea Tracker" dashboard</h4>
+        <p>Let founders save and re-score ideas over time. Score history, progress on action items, multiple ideas side-by-side. Turns one-shot tool into ongoing workspace.</p>
+        <div class="action-meta">
+          <span class="tag tag-green">Retention 33→48 (+15)</span>
+          <span class="tag tag-blue">Effort: 2-3 weeks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div class="action-body">
+        <h4>Launch free tier with zero signup</h4>
+        <p>No email gate on free ShipScore. Capture emails only for premium or saved results. Every friction point before first value kills conversion.</p>
+        <div class="action-meta">
+          <span class="tag tag-green">Amplifies Channels +5</span>
+          <span class="tag tag-blue">Effort: 1 week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div class="action-body">
+        <h4>Publish "State of Startup Distribution" report</h4>
+        <p>After 1K+ scored ideas: aggregate anonymized data, publish insights. "Average ShipScore is 47." "92% have a retention problem." Becomes SEO engine AND moat.</p>
+        <div class="action-meta">
+          <span class="tag tag-green">Channels +12, Moat +15</span>
+          <span class="tag tag-blue">Effort: 4-6 weeks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div class="action-body">
+        <h4>Build embeddable score badges</h4>
+        <p>"ShipScore: 78/100" badges for landing pages, pitch decks, GitHub READMEs. Like "Backed by YC" but for validated distribution. Each badge = free advertisement.</p>
+        <div class="action-meta">
+          <span class="tag tag-green">Virality +10</span>
+          <span class="tag tag-blue">Effort: 1 week</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">5</div>
+      <div class="action-body">
+        <h4>Partner with 2-3 accelerators as intake tool</h4>
+        <p>Offer bulk screening: "Score all 500 applicants with ShipScore." Creates recurring institutional revenue and positions ShipScore as industry standard.</p>
+        <div class="action-meta">
+          <span class="tag tag-green">Channels +9, Revenue +7</span>
+          <span class="tag tag-orange">Effort: 2-3 months</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Projected improvement after all 5:</strong> ShipScore 64 → ~73. Fundability 57 → ~68. Retention climbs from 33 → 48. Moat from 30 → 45. Crosses into "Viable with strong execution" territory.</p>
+    </div>
+  </div>
+
+  <!-- ===================== 14: SELF-VALIDATION ===================== -->
+  <div class="section" id="s14">
+    <div class="section-num">14 — SELF-VALIDATION SCORE</div>
+    <h2>ShipScore scored by ShipScore</h2>
+    <p class="section-sub">The framework applied to itself.</p>
+
+    <div class="card" style="padding: 32px;">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 8px;">DISTRIBUTION SCORE</div>
+        <div style="font-size: 72px; font-weight: 800; color: var(--accent-light);">64</div>
+        <div style="font-size: 16px; color: var(--text-dim);">Viable, but needs a smart GTM plan</div>
+      </div>
+
+      <div class="score-row">
+        <span class="score-label">Explainability</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-green" style="width:76%"></div></div>
+        <span class="score-val">76</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Trust</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-green" style="width:87%"></div></div>
+        <span class="score-val" style="color:var(--green)">87 ★</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Time to Value</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-green" style="width:91%"></div></div>
+        <span class="score-val" style="color:var(--green)">91 ★</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Channels</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-yellow" style="width:56%"></div></div>
+        <span class="score-val">56</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Virality</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-yellow" style="width:58%"></div></div>
+        <span class="score-val">58</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Retention</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-red" style="width:33%"></div></div>
+        <span class="score-val" style="color:var(--red)">33 ✗</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Market & Money</span>
+        <div class="score-bar-bg"><div class="score-bar-fill fill-yellow" style="width:55%"></div></div>
+        <span class="score-val">55</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 20px;">
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 12px; color: var(--accent); font-weight: 600;">FUNDABILITY</div>
+        <div style="font-size: 48px; font-weight: 800; color: var(--orange);">57</div>
+        <div style="font-size: 13px; color: var(--text-dim);">Hard to fund. Need traction first.</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div style="font-size: 12px; color: var(--accent); font-weight: 600;">AFTER ACTION PLAN</div>
+        <div style="font-size: 48px; font-weight: 800; color: var(--green);">73</div>
+        <div style="font-size: 13px; color: var(--text-dim);">Projected after all 5 actions executed.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3>Key Funding Statistics</h3>
+      <table>
+        <tr><th>Metric</th><th>Data</th><th>Source</th></tr>
+        <tr><td>Angel investor acceptance rate</td><td>~2% of pitches funded</td><td>Angel Capital Association</td></tr>
+        <tr><td>Y Combinator acceptance rate</td><td>1-2% of applications</td><td>YC published data</td></tr>
+        <tr><td>Rate with validation signals</td><td>5-12% (prior funding, incorporation, accelerator)</td><td>Angel Capital Association</td></tr>
+        <tr><td>Startup failure: no market need</td><td>42%</td><td>CB Insights</td></tr>
+        <tr><td>Startup failure: ran out of cash</td><td>29%</td><td>CB Insights</td></tr>
+        <tr><td>CAC increase 2023-2025</td><td>+40-60% across channels</td><td>Phoenix Strategy Group</td></tr>
+        <tr><td>Avg startup CAC</td><td>$225 (overall), $656 (B2B SaaS)</td><td>First Page Sage</td></tr>
+        <tr><td>LTV:CAC target ratio</td><td>≥ 3:1</td><td>Industry standard</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== 15: BOTTOM LINE ===================== -->
+  <div class="section" id="s15" style="border-bottom: none;">
+    <div class="section-num">15 — THE HONEST BOTTOM LINE</div>
+    <h2>Is this worth building?</h2>
+
+    <div class="card">
+      <h3>Best Outcome</h3>
+      <p>ShipScore becomes the industry standard for startup idea validation. Accelerators adopt it as part of their intake process. The dataset of 50K+ scored ideas becomes a proprietary moat. The "State of Startup Distribution" annual report becomes an industry media event. Revenue reaches $50-100K/month through B2C subscriptions + B2B institutional deals + sponsored recommendations. Potentially acquirable by Product Hunt or AngelList for $2-5M.</p>
+    </div>
+
+    <div class="card">
+      <h3>Realistic Outcome</h3>
+      <p>20K free users after 6-12 months. 7% paid conversion = 1,400 paying users. ~$33K/month subscription revenue + ~$17K/month sponsor revenue = $50K/month total. Solid indie business that supports 1-2 people full-time. Never reaches venture scale because retention is too weak for exponential compounding.</p>
+    </div>
+
+    <div class="card">
+      <h3>Worst Outcome</h3>
+      <p>5K free users, 2% conversion, $2.4K/month subscription revenue. Interesting side project that generates pocket money but doesn't justify full-time commitment. A better-funded or better-marketed competitor launches and eats market share because there's no moat. Founders prefer to "just ask ChatGPT" for free.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card" style="background: rgba(108,92,231,0.08); border-color: rgba(108,92,231,0.3);">
+      <h3 style="color: var(--accent-light);">What makes it worth trying anyway</h3>
+      <ul style="margin-top: 12px;">
+        <li><strong>Low risk.</strong> MVP in 2-4 weeks. ~$1-2K/month to run. If it doesn't work, you've lost a month and a few hundred dollars. Not a life-altering bet.</li>
+        <li><strong>Fast feedback.</strong> Launch → Product Hunt → 500 users in a weekend → you'll know immediately if the report quality is "wow" or "meh." Data before commitment.</li>
+        <li><strong>Capital efficient.</strong> 97% gross margin means profitability at 200 paying users ($4,800/month). You don't need 100K users to make this work — you need 200 who pay $24/month.</li>
+        <li><strong>Optionality.</strong> The scoring framework, AI pipeline, and report format are reusable for adjacent tools: investor pitch scoring, product-market fit analysis, competitor intelligence. ShipScore could be the first product, not the only product.</li>
+        <li><strong>Dog food value.</strong> Even if the business fails, the framework and research are genuinely useful for evaluating any future startup idea — including the next one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p style="color: var(--accent-light); font-weight: 600; margin-bottom: 8px;">ShipScore v2 — Complete Project Description</p>
+    <p>51 signals &nbsp;·&nbsp; 6-section report &nbsp;·&nbsp; Self-score: 64/100 &nbsp;·&nbsp; Fundability: 57/100</p>
+    <p style="margin-top: 8px;">Generated March 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
